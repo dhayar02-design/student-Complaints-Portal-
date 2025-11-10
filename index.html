@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Student Dashboard - Complaint Portal</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="bg-anim"></div>
+  
+  <header>
+    <h1>Student Dashboard</h1>
+    <div class="user-info">
+      <span id="welcomeMsg">Welcome, Student!</span>
+      <button onclick="logout()">Logout</button>
+    </div>
+  </header>
+
+  <main class="dashboard-container">
+    <div class="dashboard-tabs">
+      <button class="tab-btn active" onclick="showSubmitForm()">Submit Complaint</button>
+      <button class="tab-btn" onclick="showMyComplaints()">My Complaints</button>
+    </div>
+    
+    <!-- Submit Complaint Form -->
+    <div id="submitSection" class="form-container">
+      <form id="complaintForm">
+        <h2>Submit Your Complaint</h2>
+        <label>Title</label>
+        <input type="text" id="title" placeholder="Brief title of your complaint" required />
+        
+        <label>Category</label>
+        <select id="category" required>
+          <option value="Electric">Electric</option>
+          <option value="Network">Network</option>
+          <option value="Maintenance">Maintenance</option>
+          <option value="Academic">Academic</option>
+          <option value="Other">Other</option>
+        </select>
+        
+        <label>Description</label>
+        <textarea id="description" placeholder="Describe your issue in detail" required></textarea>
+        
+        <button type="submit">Submit Complaint</button>
+      </form>
+    </div>
+    
+    <!-- My Complaints Section -->
+    <div id="complaintsSection" class="table-area hidden">
+      <h2>My Complaints</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Title</th>
+            <th>Category</th>
+            <th>Status</th>
+            <th>Date</th>
+          </tr>
+        </thead>
+        <tbody id="myComplaintsBody"></tbody>
+      </table>
+    </div>
+  </main>
+  
+  <div id="particleWrapper"></div>
+  <script src="student.js"></script>
+</body>
+</html>
